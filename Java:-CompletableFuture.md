@@ -11,5 +11,6 @@ You can compose a pipeline that is driven by the availability of the first value
 * The pipeline transformation functions have two version, thenApply() and thenApplyAsync(). thenApply() is executed in the calling thread, and thenApplyAsync() is executed in the forkJoinPool.
 * thenCompose() takes a function that returns a CompletableFuture instead the actual T in the case of thenApply(). And the return value won't be wrapped in a CompletableFuture() as in the case of thenApply(). It will just return the CompletableFuture itself instead.
 * Using exceptionally() or handle() to handle exceptions. 
+* Use thenCombine(), allOf(), anyOf() etc to combine multiple CompletableFutures.
 
 
