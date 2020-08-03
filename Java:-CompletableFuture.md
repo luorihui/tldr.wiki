@@ -6,7 +6,9 @@ Future allows defining an value that'll be available in the future. However, the
 # How it works
 You can compose a pipeline that is driven by the availability of the first value. The pipeline allows data to be transformed through many of the supported operations.
 
-
-The pipeline transformation functions have two version, thenApply() and thenApplyAsync(). thenApply() is executed in the calling thread, and thenApplyAsync() is executed in the forkJoinPool.
+# Key points
+* The flow is typically initiated through calling supplyAsync() or runAsync().
+* The pipeline transformation functions have two version, thenApply() and thenApplyAsync(). thenApply() is executed in the calling thread, and thenApplyAsync() is executed in the forkJoinPool.
+* thenCompose() takes a function that returns a CompletableFuture instead the actual T in the case of thenApply(). And the return value won't be wrapped in a CompletableFuture() as in the case of thenApply(). It will just return the CompletableFuture itself instead.
 
 
